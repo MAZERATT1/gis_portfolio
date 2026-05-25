@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <style> #map { height: 600px; } </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script>
+var map = L.map('map').setView([51.7592, 19.4560], 13);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+L.marker([51.7592, 19.4560]).addTo(map).bindPopup('Це центр Лодзі!').openPopup();
+var likarni = [
+    [51.7769, 19.4548, "Szpital im. Biegańskiego"],
+    [51.7432, 19.4677, "Szpital im. Kopińskiego"],
+    [51.7612, 19.4234, "Szpital im. Madurowicza"]
+];
+likarni.forEach(function(l) {
+    L.marker([l[0], l[1]]).addTo(map).bindPopup('🏥 ' + l[2]);
+    L.circle([l[0], l[1]], {radius: 500, color: 'red', fillColor: '#f03', fillOpacity: 0.3}).addTo(map);
+});
+    </script>
+</body>
+</html>
